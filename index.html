@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva - Ingeniería de Riesgos</title>
+    <!-- Tailwind CSS para el diseño rápido y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* EFECTO VISUAL DEL LOGO (Flotación y Resplandor) */
+        @keyframes floatGlow {
+            0% { 
+                transform: translateY(0px) scale(1); 
+                filter: drop-shadow(0 0 15px rgba(234, 88, 12, 0.4)); 
+            }
+            50% { 
+                transform: translateY(-8px) scale(1.02); 
+                filter: drop-shadow(0 0 30px rgba(234, 88, 12, 0.8)); 
+            }
+            100% { 
+                transform: translateY(0px) scale(1); 
+                filter: drop-shadow(0 0 15px rgba(234, 88, 12, 0.4)); 
+            }
+        }
+        .logo-efecto {
+            animation: floatGlow 3.5s ease-in-out infinite;
+            max-width: 220px; /* Tamaño grande */
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* Animaciones Generales */
+        .animate-fadeIn {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Clases para Flashcards 3D */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+
+        /* Utilidades para ocultar/mostrar */
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen bg-slate-50 font-sans text-slate-800">
+
+    <!-- SIDEBAR NAVEGACIÓN -->
+    <div class="w-full md:w-80 bg-slate-900 text-slate-300 flex-shrink-0 shadow-2xl z-20 flex flex-col">
+        <div class="p-6 bg-slate-950 text-center border-b border-slate-800">
+            <!-- LOGO SOLICITADO CON EFECTO VISUAL -->
+            <img src="https://assets.poap.xyz/04118473-016e-4c9a-83b6-6ae33fbbfd8f.png" alt="Academia Movida SST Logo" class="logo-efecto mb-4 rounded-full">
+            
+            <h1 class="text-2xl font-heading font-bold text-white leading-tight mt-2">Academia Movida SST</h1>
+            <p class="text-xs text-orange-500 mt-2 font-mono uppercase tracking-widest">Guía Interactiva</p>
+        </div>
+        
+        <nav class="p-4 flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-x-visible flex-grow" id="nav-menu">
+            <button data-target="intro" class="nav-btn active flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink bg-indigo-600 text-white shadow-md">
+                <i class="fa-solid fa-book-open w-6 text-center mr-2"></i> Inicio & Glosario
+            </button>
+            <button data-target="mod1" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-brain w-6 text-center mr-2"></i> Módulo 1: Cindínica
+            </button>
+            <button data-target="mod2" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-chart-line w-6 text-center mr-2"></i> Módulo 2: Metrología
+            </button>
+            <button data-target="mod3" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-shield-halved w-6 text-center mr-2"></i> Módulo 3: Controles
+            </button>
+            <button data-target="mod4" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-bullseye w-6 text-center mr-2"></i> Módulo 4: Gestión
+            </button>
+            <button data-target="mod5" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-triangle-exclamation w-6 text-center mr-2"></i> Módulo 5: Forense
+            </button>
+            <div class="md:my-2 md:border-t md:border-slate-700"></div>
+            <button data-target="simulador" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white text-orange-400 hover:text-orange-300">
+                <i class="fa-solid fa-layer-group w-6 text-center mr-2"></i> Simulador LOPA
+            </button>
+            <button data-target="flashcards" class="nav-btn flex items-center p-3 rounded-lg font-medium transition-all whitespace-nowrap md:whitespace-normal flex-shrink-0 md:flex-shrink hover:bg-slate-800 hover:text-white text-blue-400 hover:text-blue-300">
+                <i class="fa-solid fa-square-check w-6 text-center mr-2"></i> Repaso (Flashcards)
+            </button>
+        </nav>
+    </div>
+
+    <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-10 scroll-smooth">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden min-h-[80vh] relative">
+            
+            <!-- VISTA: INTRO -->
+            <section id="intro" class="view-section active p-8 md:p-12 animate-fadeIn">
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-4">Bienvenido a la Ingeniería de Riesgos</h2>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                    Abandonaremos la persecución del "error humano" para adentrarnos en la arquitectura de los sistemas, la metrología, la confiabilidad y la justificación financiera.
+                </p>
+                
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
+                    <h3 class="text-xl font-heading font-bold text-indigo-900 mb-4 flex items-center">
+                        <i class="fa-solid fa-file-lines mr-2"></i> Glosario de Combate
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>ALARP:</strong> As Low As Reasonably Practicable.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>BowTie:</strong> Modelo gráfico de gestión de peligros (Prevención y Mitigación).</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>Cindínica:</strong> Ciencia del peligro; audita fallas sistémicas (Déficits y Disonancias).</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>Evento Top:</strong> Instante exacto en que se pierde el control de la energía.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>Fail-Safe:</strong> Diseño de fallo seguro (Fail-Closed o Fail-Open).</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>I.C.E.A.:</strong> Independencia, Confiabilidad, Especificidad, Auditabilidad.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>KPI:</strong> Indicador Clave de Desempeño (Lagging: Reactivo / Leading: Proactivo).</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>LOPA:</strong> Layer of Protection Analysis.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>MOC:</strong> Management of Change (Gestión del Cambio).</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>PFD:</strong> Probability of Failure on Demand.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>PSSR:</strong> Pre-Startup Safety Review.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>RIK:</strong> Replacement in Kind (Reemplazo en especie, no requiere MOC).</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>SIS:</strong> Safety Instrumented System.</div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-indigo-100"><strong>SWIFT:</strong> Structured What-If Technique.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: MÓDULO 1 -->
+            <section id="mod1" class="view-section p-8 md:p-12 animate-fadeIn">
+                <div class="flex items-center text-emerald-600 font-bold mb-2 uppercase tracking-wide text-sm">Módulo 1</div>
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-6">Análisis Sistémico del Peligro</h2>
+                
+                <div class="bg-emerald-50 text-emerald-800 p-4 rounded-lg font-medium mb-8">
+                    🎯 Objetivo: Dejarás de ver "condiciones inseguras" para empezar a diagnosticar las "Enfermedades Organizacionales" y mapear las "Energías Retenidas".
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-8 mb-4">1. La Cindínica (Ciencia del Peligro)</h3>
+                <p class="text-slate-600 mb-6">El peligro no empieza en la máquina, empieza en la organización. Buscamos dos fallas sistémicas que ocurren ANTES de encender el equipo:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white border-2 border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-lg text-emerald-700 flex items-center mb-3"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Déficits (Ceguera)</h4>
+                        <p class="text-slate-600 text-sm">Ignorancia, falta de datos o la omisión de normas técnicas al tomar decisiones. La organización "no sabe que no sabe".</p>
+                        <p class="text-xs mt-3 bg-emerald-50 p-2 rounded text-emerald-800 font-medium">Ej: Diseñar un tablero ignorando la norma NFPA 70E.</p>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-lg text-emerald-700 flex items-center mb-3"><i class="fa-solid fa-scale-balanced mr-2"></i> Disonancias (Conflicto)</h4>
+                        <p class="text-slate-600 text-sm">Conflictos de intereses y objetivos diametralmente opuestos entre departamentos que "estiran" las reglas de seguridad.</p>
+                        <p class="text-xs mt-3 bg-emerald-50 p-2 rounded text-emerald-800 font-medium">Ej: Mantenimiento pide parar la máquina; Producción exige volumen.</p>
+                    </div>
+                </div>
+
+                <!-- MITO COMPONENT -->
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 my-6 rounded-r-xl shadow-sm">
+                    <div class="flex items-center text-red-800 font-bold mb-2">
+                        <i class="fa-solid fa-circle-exclamation mr-2"></i> Trampa Común (Mito)
+                    </div>
+                    <div class="text-red-900 text-sm md:text-base">El peligro no es "el piso resbaladizo" o "la caldera metálica". Ese es un enfoque visual básico. Para un ingeniero, el peligro debe definirse siempre como <strong>Energía Contenida</strong> buscando liberarse.</div>
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-10 mb-4">2. Taxonomía Interactiva de Energías</h3>
+                <p class="text-slate-600 mb-6">Haz clic en cada tarjeta para deconstruir el peligro y entender el daño esperado por transferencia de energía.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="accordion-energias">
+                    <!-- Se llena con JS -->
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-10 mb-4">3. La Anatomía del BowTie</h3>
+                <p class="text-slate-600 mb-6">Es el estándar de oro en gestión de peligros mayores. Modela la ruta exacta de la pérdida de control, combinando un Árbol de Fallas (Prevención) con un Árbol de Eventos (Mitigación).</p>
+                
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-blue-50 border-t-4 border-blue-500 p-5 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-blue-800 mb-3"><i class="fa-solid fa-shield-halved mr-2"></i>Prevención (Izquierda)</h4>
+                        <ul class="text-sm text-slate-700 space-y-2">
+                            <li><strong>Peligro:</strong> Energía retenida.</li>
+                            <li><strong>Amenaza:</strong> Gatillo que ataca el control.</li>
+                            <li><strong>Barreras Preventivas:</strong> Evitan la liberación de energía.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 border-t-4 border-red-500 p-5 rounded-xl shadow-md transform md:scale-110 z-10 flex flex-col justify-center">
+                        <h4 class="font-bold text-red-800 mb-2 text-center"><i class="fa-solid fa-burst mr-2"></i>Evento Top (Centro)</h4>
+                        <p class="text-sm text-slate-700 text-center leading-tight">El instante exacto de la pérdida de contención. <br><br><span class="text-xs text-red-600 font-bold uppercase">¡Aún no hay heridos, solo liberación de energía!</span></p>
+                    </div>
+                    <div class="bg-orange-50 border-t-4 border-orange-500 p-5 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-orange-800 mb-3"><i class="fa-solid fa-fire-extinguisher mr-2"></i>Mitigación (Derecha)</h4>
+                        <ul class="text-sm text-slate-700 space-y-2">
+                            <li><strong>Barreras Mitigadoras:</strong> Limitan el daño tras la fuga.</li>
+                            <li><strong>Consecuencias:</strong> El daño final (fatalidades, paros).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 text-white p-5 rounded-xl mb-8 flex flex-col sm:flex-row items-center sm:items-start gap-4 shadow-inner">
+                    <i class="fa-solid fa-triangle-exclamation text-4xl text-yellow-400"></i>
+                    <div>
+                        <h4 class="font-bold text-yellow-400 text-lg mb-1">El Factor de Degradación</h4>
+                        <p class="text-sm text-slate-300">Es la verdadera falla latente. Lo que destruye o debilita tu barrera (Ej. óxido en la válvula, falta de calibración metrológica). Si no controlas este factor, la barrera es solo un dibujo en un papel.</p>
+                    </div>
+                </div>
+
+                <!-- WORKBOOK INPUT -->
+                <div class="bg-slate-100 p-6 my-6 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex items-center text-slate-800 font-bold mb-3">
+                        <i class="fa-solid fa-pen-to-square mr-2 text-indigo-600"></i> Aterriza en tu Planta
+                    </div>
+                    <p class="text-slate-600 mb-3 text-sm">Identifica una Disonancia (Conflicto de intereses Producción vs Seguridad) o un Déficit en tu planta actual.</p>
+                    <textarea class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all resize-none" rows="3" placeholder="Escribe tu reflexión aquí..."></textarea>
+                </div>
+            </section>
+
+            <!-- VISTA: MÓDULO 2 -->
+            <section id="mod2" class="view-section p-8 md:p-12 animate-fadeIn">
+                <div class="flex items-center text-blue-600 font-bold mb-2 uppercase tracking-wide text-sm">Módulo 2</div>
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-6">Metrología del Riesgo y ALARP</h2>
+                
+                <div class="bg-blue-50 text-blue-800 p-4 rounded-lg font-medium mb-8">
+                    🎯 Objetivo: Calcular matemáticamente el Nivel de Riesgo y utilizar la Teoría del Iceberg para justificar presupuestos ante la Alta Gerencia.
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-10">
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">La Ecuación (NTP 330)</h3>
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border-2 border-dashed border-blue-300 mb-4">
+                            <span class="text-3xl font-black text-slate-800">NR = NP × NC</span>
+                        </div>
+                        <p class="text-sm text-slate-600">El Nivel de Riesgo (NR) es el producto de la Probabilidad (Deficiencia × Exposición) por las Consecuencias.</p>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <!-- PRO TIP COMPONENT -->
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm">
+                            <div class="flex items-center text-amber-800 font-bold mb-2">
+                                <i class="fa-solid fa-lightbulb mr-2"></i> Pro-Tip del Experto
+                            </div>
+                            <div class="text-amber-900 text-sm">Cuidado con el <strong>Valle de la Muerte</strong> de las matrices. Eventos catastróficos (explosiones) tienen baja probabilidad estadística, lo que engaña al Excel arrojando un riesgo "Aceptable". Eventos severos requieren LOPA obligatoriamente.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">Justificación ALARP y El Iceberg</h3>
+                <p class="text-slate-600 mb-6">El riesgo cero no existe. ALARP dicta que invertimos hasta que el costo sea <em>groseramente desproporcionado</em> al beneficio. Para convencer a la gerencia, muéstrales el Iceberg:</p>
+
+                <!-- INTERACTIVE ICEBERG -->
+                <div class="relative bg-gradient-to-b from-sky-100 to-blue-900 rounded-2xl p-8 mb-8 text-center overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="bg-white/90 backdrop-blur-sm p-4 rounded-xl shadow-lg max-w-xs mx-auto mb-6 border-b-4 border-blue-400">
+                            <h4 class="font-bold text-blue-900">Costos Directos (Visibles)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Gastos médicos, seguro. Por cada $1 directo...</p>
+                        </div>
+                        
+                        <div class="w-full h-1 bg-white/50 my-8 relative">
+                            <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">LÍNEA DE FLOTACIÓN</span>
+                        </div>
+
+                        <div id="iceberg-btn-container">
+                            <button id="btn-iceberg" class="animate-bounce bg-white text-blue-900 font-bold py-3 px-6 rounded-full shadow-xl hover:bg-blue-50 transition-colors">
+                                Sumergirse y Ver Costos Ocultos
+                            </button>
+                        </div>
+
+                        <div id="iceberg-content" class="hidden bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-2xl max-w-md mx-auto border border-white/20 animate-fadeIn mt-4">
+                            <h4 class="font-bold text-white text-xl mb-3">Costos Indirectos (Ocultos)</h4>
+                            <p class="text-blue-100 text-sm mb-4">...Existen entre $5 y $50 ocultos que salen del flujo de caja de la empresa.</p>
+                            <ul class="text-left text-white text-sm space-y-2 list-disc pl-5">
+                                <li>Lucro cesante (días de planta parada).</li>
+                                <li>Daño a la reputación corporativa.</li>
+                                <li>Multas gubernamentales y litigios.</li>
+                                <li>Reemplazo de maquinaria destruida.</li>
+                                <li>Horas extras para recuperar producción.</li>
+                            </ul>
+                            <button id="btn-iceberg-close" class="mt-4 text-xs text-blue-200 underline">Ocultar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-100 p-6 my-6 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex items-center text-slate-800 font-bold mb-3">
+                        <i class="fa-solid fa-pen-to-square mr-2 text-indigo-600"></i> Aterriza en tu Planta
+                    </div>
+                    <p class="text-slate-600 mb-3 text-sm">Redacta un argumento de 2 líneas para tu Gerente justificando una inversión en seguridad basándote en un Costo Oculto (Iceberg) que el seguro no cubriría.</p>
+                    <textarea class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all resize-none" rows="3"></textarea>
+                </div>
+            </section>
+
+            <!-- VISTA: MÓDULO 3 -->
+            <section id="mod3" class="view-section p-8 md:p-12 animate-fadeIn">
+                <div class="flex items-center text-orange-600 font-bold mb-2 uppercase tracking-wide text-sm">Módulo 3</div>
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-6">Arquitectura de Controles y Confiabilidad</h2>
+                
+                <div class="bg-orange-50 text-orange-800 p-4 rounded-lg font-medium mb-8">
+                    🎯 Objetivo: Desarrollar la capacidad de filtrar "ilusiones documentadas" utilizando LOPA y los 4 pilares de la confiabilidad I.C.E.A.
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">1. La Ilusión del Sensor (ISO 10012)</h3>
+                <p class="text-slate-600 mb-6">Tener un sensor instalado no es el control; el verdadero control es el <strong>Aseguramiento Metrológico</strong>. Un sensor descalibrado que marca "Todo Normal" es más peligroso que no tener sensor, porque da una falsa sensación de seguridad.</p>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-10 mb-4">2. Análisis LOPA (Cebolla de Seguridad)</h3>
+                <p class="text-slate-600 mb-4"><em>Layer of Protection Analysis</em>. Es una metodología semi-cuantitativa que asume que un evento catastrófico solo ocurre si la amenaza logra atravesar y agujerear <strong>todas</strong> las capas independientes del sistema.</p>
+                
+                <div class="flex flex-col gap-2 mb-6 font-mono text-sm">
+                    <div class="bg-slate-200 p-3 rounded-lg border-l-8 border-slate-500 ml-0 shadow-sm"><strong class="text-slate-800 font-sans">1. Diseño Inherente:</strong> Resistencia natural de la planta.</div>
+                    <div class="bg-blue-100 p-3 rounded-lg border-l-8 border-blue-500 ml-4 shadow-sm"><strong class="text-blue-900 font-sans">2. Control Básico (BPCS):</strong> Regulación diaria de la máquina.</div>
+                    <div class="bg-yellow-100 p-3 rounded-lg border-l-8 border-yellow-500 ml-8 shadow-sm"><strong class="text-yellow-900 font-sans">3. Alarmas e Intervención:</strong> Operador actuando ante un aviso sonoro.</div>
+                    <div class="bg-orange-100 p-3 rounded-lg border-l-8 border-orange-500 ml-12 shadow-sm"><strong class="text-orange-900 font-sans">4. Sistema Instrumentado (SIS):</strong> Paros automáticos inviolables.</div>
+                    <div class="bg-red-100 p-3 rounded-lg border-l-8 border-red-500 ml-16 shadow-sm"><strong class="text-red-900 font-sans">5. Protección Física:</strong> Válvulas mecánicas de alivio (PSV), diques.</div>
+                    <div class="bg-stone-200 p-3 rounded-lg border-l-8 border-stone-600 ml-20 shadow-sm"><strong class="text-stone-900 font-sans">6. Respuesta a Emergencias:</strong> Bomberos, brigadas, EPP (Mitigación final).</div>
+                </div>
+                
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-8 rounded-r-xl">
+                    <p class="text-indigo-900 text-sm"><strong>El Valor Matemático (PFD):</strong> En LOPA no adivinamos si una capa es "buena". Le asignamos una <strong>Probabilidad de Falla en Demanda (PFD)</strong>. Un valor PFD de <span class="font-bold font-mono text-indigo-700 bg-white px-1 rounded">10⁻²</span> significa que la barrera reducirá el riesgo cien veces.</p>
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-10 mb-4">3. El Origen del PFD: ¿De dónde saco los números?</h3>
+                <p class="text-slate-600 mb-6">Como ingenieros de riesgos, <strong>no adivinamos ni calculamos el PFD desde cero</strong>. Consultamos el valor en 3 fuentes de confiabilidad estandarizadas a nivel mundial:</p>
+
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-indigo-700 mb-2"><i class="fa-solid fa-book-journal-whills mr-2"></i>1. Bases de Datos (CCPS / OREDA)</h4>
+                        <p class="text-sm text-slate-600">Es la fuente primaria. Libros como el del <em>Center for Chemical Process Safety (CCPS)</em> o la base de datos <em>OREDA</em> tabulan millones de horas de fallas industriales reales y te dan el valor PFD estándar por tipo de equipo.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-indigo-700 mb-2"><i class="fa-solid fa-certificate mr-2"></i>2. Fabricante (Certificación SIL)</h4>
+                        <p class="text-sm text-slate-600">Al comprar un componente de seguridad (SIS), el fabricante lo entrega con un certificado <strong>SIL (Safety Integrity Level)</strong>. Ejemplo: Un equipo certificado SIL 2 equivale matemáticamente a un PFD de 10⁻² a 10⁻³.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-indigo-700 mb-2"><i class="fa-solid fa-chart-line mr-2"></i>3. Histórico de Planta (CMMS)</h4>
+                        <p class="text-sm text-slate-600">Si tu empresa tiene un sistema de mantenimiento robusto, puedes calcular tu propio PFD basándote en cuántas veces ha fallado <em>esa válvula específica</em> durante las pruebas (Proof Testing) en los últimos 5 años.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg mb-8">
+                    <div class="bg-slate-900 p-4 border-b border-slate-700">
+                        <h4 class="text-white font-bold"><i class="fa-solid fa-table-list mr-2 text-indigo-400"></i>Tabla de Consulta Rápida: Valores PFD Típicos (Ref. CCPS)</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-800 text-xs uppercase font-bold text-slate-400 border-b border-slate-700">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Tipo de Barrera (IPL)</th>
+                                    <th scope="col" class="px-6 py-3">Valor PFD Estándar</th>
+                                    <th scope="col" class="px-6 py-3">Reducción del Riesgo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-700/50 hover:bg-slate-700/30">
+                                    <td class="px-6 py-4">Control Básico de Proceso (BPCS)</td>
+                                    <td class="px-6 py-4 font-mono text-indigo-300 font-bold">10⁻¹ (0.1)</td>
+                                    <td class="px-6 py-4">10 veces</td>
+                                </tr>
+                                <tr class="border-b border-slate-700/50 hover:bg-slate-700/30">
+                                    <td class="px-6 py-4">Respuesta Humana ante Alarma (Sin estrés)</td>
+                                    <td class="px-6 py-4 font-mono text-indigo-300 font-bold">10⁻¹ (0.1)</td>
+                                    <td class="px-6 py-4">10 veces</td>
+                                </tr>
+                                <tr class="border-b border-slate-700/50 hover:bg-slate-700/30">
+                                    <td class="px-6 py-4">Válvula Mecánica de Alivio (PSV)</td>
+                                    <td class="px-6 py-4 font-mono text-indigo-300 font-bold">10⁻² a 10⁻³</td>
+                                    <td class="px-6 py-4">100 a 1,000 veces</td>
+                                </tr>
+                                <tr class="border-b border-slate-700/50 hover:bg-slate-700/30">
+                                    <td class="px-6 py-4">Disco de Ruptura Mecánico</td>
+                                    <td class="px-6 py-4 font-mono text-indigo-300 font-bold">10⁻² a 10⁻³</td>
+                                    <td class="px-6 py-4">100 a 1,000 veces</td>
+                                </tr>
+                                <tr class="hover:bg-slate-700/30">
+                                    <td class="px-6 py-4">Sistema Instrumentado de Seguridad (SIL 2)</td>
+                                    <td class="px-6 py-4 font-mono text-indigo-300 font-bold">10⁻²</td>
+                                    <td class="px-6 py-4">100 veces</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-10 mb-4">4. El Filtro I.C.E.A.</h3>
+                <p class="text-slate-600 mb-6">Para que una barrera sea validada en el modelo LOPA como una Capa de Protección Independiente (IPL), debe aprobar estos 4 pilares:</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div class="p-5 border-2 border-slate-200 rounded-xl bg-white"><strong class="text-orange-600 text-lg block mb-1">I - Independencia</strong>No comparte cables ni lógica con el sistema que causó la falla.</div>
+                    <div class="p-5 border-2 border-slate-200 rounded-xl bg-white"><strong class="text-orange-600 text-lg block mb-1">C - Confiabilidad</strong>Actuará cuando se demande. Tiene una PFD comprobable matemáticamente.</div>
+                    <div class="p-5 border-2 border-slate-200 rounded-xl bg-white"><strong class="text-orange-600 text-lg block mb-1">E - Especificidad</strong>Diseñada exclusivamente para detener una amenaza puntual.</div>
+                    <div class="p-5 border-2 border-slate-200 rounded-xl bg-white"><strong class="text-orange-600 text-lg block mb-1">A - Auditabilidad</strong>Se puede inspeccionar, probar y registrar (Ej. Mantenimiento ISO).</div>
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mt-10 mb-4">5. Filosofía Fail-Safe (Fallo Seguro)</h3>
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <div class="flex-1 bg-slate-800 text-white p-6 rounded-xl relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-10"><i class="fa-solid fa-gear text-8xl"></i></div>
+                        <h4 class="font-bold text-xl mb-2 text-orange-400">Fail-Closed</h4>
+                        <p class="text-sm text-slate-300">Si se corta la luz o el aire, la válvula se cierra por la fuerza de un resorte mecánico.</p>
+                        <p class="text-xs mt-3 italic">Ej: Válvula de gas al quemador. Corta el combustible.</p>
+                    </div>
+                    <div class="flex-1 bg-slate-800 text-white p-6 rounded-xl relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-10"><i class="fa-solid fa-wind text-8xl"></i></div>
+                        <h4 class="font-bold text-xl mb-2 text-blue-400">Fail-Open</h4>
+                        <p class="text-sm text-slate-300">Si se corta la energía, la válvula se abre automáticamente por fuerza mecánica.</p>
+                        <p class="text-xs mt-3 italic">Ej: Válvula de alivio de vapor para despresurizar.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-100 p-6 my-6 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex items-center text-slate-800 font-bold mb-3">
+                        <i class="fa-solid fa-pen-to-square mr-2 text-indigo-600"></i> Aterriza en tu Planta
+                    </div>
+                    <p class="text-slate-600 mb-3 text-sm">Elige una barrera Administrativa o EPP de tu empresa. Pásala por el filtro I.C.E.A. ¿En cuál pilar fracasa rotundamente como barrera principal?</p>
+                    <textarea class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all resize-none" rows="3"></textarea>
+                </div>
+            </section>
+
+            <!-- VISTA: MÓDULO 4 -->
+            <section id="mod4" class="view-section p-8 md:p-12 animate-fadeIn">
+                <div class="flex items-center text-purple-600 font-bold mb-2 uppercase tracking-wide text-sm">Módulo 4</div>
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-6">Gestión Estratégica: MOC, PSSR y KPIs</h2>
+                
+                <div class="bg-purple-50 text-purple-800 p-4 rounded-lg font-medium mb-8">
+                    🎯 Objetivo: Auditar procesos vitales como la Gestión del Cambio y erradicar el perjudicial "Efecto Sandía" de los reportes directivos.
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <div>
+                        <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">MOC vs. RIK</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 border-l-4 border-slate-400 bg-slate-50 rounded-r">
+                                <strong class="text-slate-800">RIK (Replacement in Kind):</strong> Cambiar una pieza por otra idéntica. Es mantenimiento correctivo normal. <em>No requiere burocracia de cambio.</em>
+                            </div>
+                            <div class="p-4 border-l-4 border-purple-500 bg-purple-50 rounded-r">
+                                <strong class="text-purple-900">MOC (Management of Change):</strong> Alterar el diseño original, materiales, o parámetros. <em>Requiere análisis de riesgo y firmas gerenciales.</em>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 mt-6 rounded-r-xl shadow-sm">
+                            <div class="flex items-center text-red-800 font-bold mb-2"><i class="fa-solid fa-circle-exclamation mr-2"></i> Trampa Común (Mito)</div>
+                            <div class="text-red-900 text-sm">El peligro mortal de la industria son los <strong>MOC Temporales (Bypass / Puentear sensores)</strong>. Si se hacen sin una fecha de caducidad inamovible, se vuelven permanentes y terminan en explosiones.</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">El Efecto Sandía 🍉</h3>
+                        <div class="bg-white p-6 rounded-2xl border-2 border-red-200 text-center shadow-sm relative">
+                            <div class="w-24 h-24 mx-auto bg-green-500 rounded-full border-8 border-green-700 flex items-center justify-center relative overflow-hidden mb-4">
+                                <div class="absolute inset-0 bg-red-500 rounded-full m-2"></div>
+                            </div>
+                            <p class="text-sm text-slate-600">
+                                Ocurre cuando la directiva aplaude porque los <strong>Lagging KPIs (Reactivos)</strong> están verdes ("365 días sin accidentes")... <br><br>
+                                ...pero ignoran que los <strong>Leading KPIs (Proactivos)</strong> están rojos por dentro (40% de válvulas sin calibrar, MOCs vencidos, fatiga extrema).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">Auditoría Interactiva: PSSR</h3>
+                <p class="text-slate-600 mb-4">El PSSR (Pre-Startup Safety Review) es el punto Go/No-Go. Haz click para validar antes de arrancar:</p>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
+                    <label class="flex items-center space-x-3 mb-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-purple-600 rounded"><span class="text-slate-700">¿Se removieron todos los candados LOTO?</span></label>
+                    <label class="flex items-center space-x-3 mb-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-purple-600 rounded"><span class="text-slate-700">¿Los sensores pasaron metrología ISO 10012?</span></label>
+                    <label class="flex items-center space-x-3 mb-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-purple-600 rounded"><span class="text-slate-700">¿Los planos P&ID reflejan el cambio realizado?</span></label>
+                    <label class="flex items-center space-x-3 mb-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-purple-600 rounded"><span class="text-slate-700">¿Se reentrenó a todos los turnos (incluyendo noche)?</span></label>
+                    <div class="mt-4 pt-4 border-t border-slate-200">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded uppercase mr-2">Regla de Oro</span>
+                        <span class="text-sm text-slate-600">El PSSR debe ser firmado por un ingeniero DISTINTO a quien instaló la máquina.</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-100 p-6 my-6 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex items-center text-slate-800 font-bold mb-3">
+                        <i class="fa-solid fa-pen-to-square mr-2 text-indigo-600"></i> Aterriza en tu Planta
+                    </div>
+                    <p class="text-slate-600 mb-3 text-sm">¿Qué 'Lagging KPI' (espejo retrovisor) celebra hoy tu empresa y qué 'Leading KPI' (proactivo) propondrías para evitar el Efecto Sandía?</p>
+                    <textarea class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all resize-none" rows="3"></textarea>
+                </div>
+            </section>
+
+            <!-- VISTA: MÓDULO 5 -->
+            <section id="mod5" class="view-section p-8 md:p-12 animate-fadeIn">
+                <div class="flex items-center text-red-600 font-bold mb-2 uppercase tracking-wide text-sm">Módulo 5</div>
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-6">Ingeniería Forense y Aprendizaje</h2>
+                
+                <div class="bg-red-50 text-red-800 p-4 rounded-lg font-medium mb-8">
+                    🎯 Objetivo: Realizar autopsias a accidentes aplicando el Modelo del Queso Suizo y eliminar la excusa gerencial del "exceso de confianza".
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8 mb-10">
+                    <div class="lg:w-1/2">
+                        <h3 class="text-2xl font-heading font-bold text-slate-800 mb-4">El Queso Suizo Forense</h3>
+                        <p class="text-slate-600 mb-4">El "error humano" no es la causa, es la consecuencia de que la arquitectura del sistema empujó al trabajador a equivocarse.</p>
+                        
+                        <div class="mb-4 p-4 border-l-4 border-orange-500 bg-white shadow-sm rounded-r">
+                            <strong class="text-orange-700 flex items-center mb-1"><i class="fa-solid fa-bullseye mr-2"></i>Falla Activa (El Gatillo)</strong>
+                            <span class="text-sm text-slate-600">Acción insegura en primera línea. Ocurre segundos antes del daño. <em>(Ej. Oprimir el botón equivocado).</em></span>
+                        </div>
+                        
+                        <div class="p-4 border-l-4 border-slate-800 bg-white shadow-sm rounded-r">
+                            <strong class="text-slate-900 flex items-center mb-1"><i class="fa-solid fa-anchor mr-2"></i>Falla Latente (El Origen)</strong>
+                            <span class="text-sm text-slate-600">Decisiones de diseño, presupuesto o MOCs mal gestionados que pudrieron el sistema meses antes. <em>(Ej. Etiqueta borrada, sensor puenteado).</em></span>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="text-xl font-heading font-bold text-slate-800 mb-4">El BowTie en Reversa</h3>
+                        <p class="text-sm text-slate-600 mb-4">En una autopsia forense, el BowTie no se lee cronológicamente, se lee de derecha a izquierda:</p>
+                        <div class="space-y-3 text-sm font-medium text-slate-700">
+                            <div class="flex items-center gap-3"><span class="bg-slate-200 text-slate-600 w-6 h-6 flex items-center justify-center rounded-full">1</span> ¿Qué falló en la Mitigación (Derecha)?</div>
+                            <div class="flex items-center gap-3"><span class="bg-slate-200 text-slate-600 w-6 h-6 flex items-center justify-center rounded-full">2</span> ¿A qué hora y cómo fue el Evento Top?</div>
+                            <div class="flex items-center gap-3"><span class="bg-slate-200 text-slate-600 w-6 h-6 flex items-center justify-center rounded-full">3</span> ¿Qué degradó la Prevención (Izquierda)?</div>
+                            <div class="flex items-center gap-3"><span class="bg-slate-200 text-slate-600 w-6 h-6 flex items-center justify-center rounded-full">4</span> ¿Cuál fue la Amenaza original?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-2xl mb-8">
+                    <h3 class="text-xl font-heading font-bold text-amber-400 mb-4">El Radar Legal (Due Diligence)</h3>
+                    <p class="text-slate-300">Ante un tribunal penal tras una explosión, tu defensa NO es "yo le di una charla al trabajador". Tu defensa corporativa es mostrar el expediente auditable de LOPA, MOC y PSSR que demuestra que la gerencia tomó medidas técnicas ALARP. Si tu solución a un accidente es "re-entrenar", el sistema sigue igual de vulnerable.</p>
+                </div>
+
+                <div class="bg-slate-100 p-6 my-6 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex items-center text-slate-800 font-bold mb-3">
+                        <i class="fa-solid fa-pen-to-square mr-2 text-indigo-600"></i> Aterriza en tu Planta
+                    </div>
+                    <p class="text-slate-600 mb-3 text-sm">Piensa en un accidente reciente donde culparon al 'error humano'. Si aplicas ingeniería forense, ¿cuál fue la verdadera Falla Latente gerencial que había sentenciado la máquina?</p>
+                    <textarea class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all resize-none" rows="3"></textarea>
+                </div>
+            </section>
+
+            <!-- VISTA: SIMULADOR LOPA -->
+            <section id="simulador" class="view-section p-8 md:p-12 animate-fadeIn bg-slate-50 min-h-full">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+                    <div class="mb-4 sm:mb-0">
+                        <h2 class="text-3xl font-heading font-bold text-slate-900">Simulador LOPA</h2>
+                        <p class="text-slate-600 mt-1">Caso Reactor R-200: El colapso del sistema.</p>
+                    </div>
+                    <button id="sim-reset" class="flex items-center px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-600 hover:bg-slate-100 transition-colors shadow-sm">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Reiniciar
+                    </button>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row gap-8 items-stretch flex-grow mt-6">
+                    <!-- Sidebar de Capas (Visualización) -->
+                    <div class="w-full lg:w-1/3 flex flex-col gap-3" id="sim-layers-container">
+                        <!-- Generado por JS -->
+                    </div>
+
+                    <!-- Explicación del paso actual -->
+                    <div class="w-full lg:w-2/3 flex flex-col justify-center">
+                        <div id="sim-content-box" class="p-8 rounded-2xl border-2 transition-all duration-500 shadow-lg min-h-[250px] flex flex-col justify-center">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-white p-3 rounded-full shadow-sm" id="sim-icon-container">
+                                    <i id="sim-icon" class="fa-solid fa-shield-halved text-blue-500 text-3xl"></i>
+                                </div>
+                                <h4 id="sim-title" class="text-2xl font-heading font-bold leading-tight">Estado Seguro</h4>
+                            </div>
+                            <p id="sim-desc" class="text-lg leading-relaxed">La energía (presión) está contenida. Todas las capas de protección están activas teóricamente.</p>
+                            
+                            <div id="sim-falla-box" class="mt-6 inline-flex bg-white/80 backdrop-blur px-4 py-2 rounded-lg font-bold text-sm shadow-sm border border-white/50 hidden">
+                                <span class="text-slate-600 mr-2">Tipo de Falla:</span> <span id="sim-falla-text" class="text-red-600"></span>
+                            </div>
+                        </div>
+
+                        <!-- Controles -->
+                        <div class="flex justify-between items-center mt-8 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                            <button id="sim-prev" class="px-5 py-2 rounded-lg font-bold text-slate-500 hover:bg-slate-100 disabled:opacity-30 transition-colors">Revertir</button>
+                            <div class="flex space-x-2" id="sim-dots">
+                                <!-- Generado por JS -->
+                            </div>
+                            <button id="sim-next" class="px-5 py-2 rounded-lg font-bold bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-30 transition-colors">Avanzar Amenaza</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: FLASHCARDS -->
+            <section id="flashcards" class="view-section p-8 md:p-12 animate-fadeIn bg-slate-800 text-white h-full flex flex-col items-center justify-center m-4 rounded-2xl min-h-[600px]">
+                <h2 class="text-3xl font-heading font-bold mb-2 text-center">Gimnasio Mental</h2>
+                <p class="text-slate-400 mb-10 text-center">Toca la tarjeta para comprobar tu retención del paradigma.</p>
+                
+                <div class="relative w-full max-w-lg h-72 cursor-pointer perspective-1000" id="flashcard-container">
+                    <div id="flashcard-inner" class="w-full h-full transform-style-3d flashcard-inner">
+                        
+                        <!-- Frente -->
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-2xl shadow-2xl flex items-center justify-center p-8 text-center border-b-8 border-indigo-500">
+                            <h4 id="fc-front" class="text-2xl md:text-3xl font-heading font-bold text-slate-800 leading-tight">¿Qué es la Cindínica?</h4>
+                            <div class="absolute bottom-4 text-xs font-bold text-indigo-500 uppercase tracking-widest animate-pulse">Toca para girar</div>
+                        </div>
+
+                        <!-- Reverso -->
+                        <div class="absolute inset-0 backface-hidden bg-indigo-600 rounded-2xl shadow-2xl flex flex-col items-center justify-center p-8 text-center rotate-y-180 border-b-8 border-indigo-800">
+                            <p id="fc-back" class="text-xl md:text-2xl font-medium text-white leading-relaxed">La ciencia del peligro. Evalúa las fallas de la organización (Déficits y Disonancias) ANTES de evaluar a la máquina.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-12 flex flex-col sm:flex-row items-center gap-6">
+                    <span class="text-slate-400 font-mono tracking-widest text-sm" id="fc-counter">1 / 7</span>
+                    <button id="btn-next-card" class="px-8 py-3 bg-white text-slate-900 rounded-full font-bold hover:bg-indigo-50 hover:text-indigo-700 transition-all shadow-lg hover:scale-105">
+                        Siguiente Concepto
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC (Vanilla JS) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --- 1. NAVEGACIÓN DE TABS --- */
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.view-section');
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-target');
+                    
+                    // Actualizar botones
+                    navButtons.forEach(b => {
+                        b.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                        b.classList.add('hover:bg-slate-800', 'hover:text-white');
+                        if (b.classList.contains('text-orange-400')) b.classList.remove('bg-indigo-600', 'text-white'); // Fix for special colors
+                        if (b.classList.contains('text-blue-400')) b.classList.remove('bg-indigo-600', 'text-white');
+                    });
+                    
+                    // Clases especiales para el botón activo
+                    if (!btn.classList.contains('text-orange-400') && !btn.classList.contains('text-blue-400')) {
+                        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                        btn.classList.remove('hover:bg-slate-800');
+                    } else {
+                        btn.classList.add('bg-slate-800', 'text-white', 'shadow-md');
+                    }
+
+                    // Mostrar sección
+                    sections.forEach(sec => sec.classList.remove('active'));
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Scrollear arriba suavemente si estamos en móvil
+                    if(window.innerWidth < 768) {
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    }
+                });
+            });
+
+            /* --- 2. ACORDEÓN DE ENERGÍAS (Módulo 1) --- */
+            const energiasData = [
+                { id: 1, nombre: "Mecánica / Cinética", icon: "fa-gear", colorClass: "bg-slate-100 border-slate-300", text: "text-slate-600", concepto: "Es la energía de la masa en movimiento (fuerza, torque, inercia).", ej: "Engranajes girando a 1500 RPM en un molino triturador, hojas de sierra.", daño: "Atrapamientos, aplastamientos, amputaciones, cortes severos." },
+                { id: 2, nombre: "Gravitacional", icon: "fa-arrow-down", colorClass: "bg-blue-100 border-blue-300", text: "text-blue-600", concepto: "Es la energía potencial acumulada por un objeto debido a su altura y masa respecto al suelo.", ej: "Una bobina de acero de 15 toneladas suspendida en un puente grúa a 8 metros.", daño: "Aplastamiento total, traumatismos craneoencefálicos, muerte por impacto directo." },
+                { id: 3, nombre: "Eléctrica", icon: "fa-bolt", colorClass: "bg-yellow-100 border-yellow-300", text: "text-yellow-600", concepto: "El flujo de electrones a través de un conductor o la diferencia de potencial almacenada.", ej: "Barras colectoras a 4160 Voltios en un tablero MCC, líneas de alta tensión.", daño: "Electrocución, quemaduras de tercer grado por arco eléctrico (plasma a 19,000°C)." },
+                { id: 4, nombre: "Neumática / Hidráulica", icon: "fa-wind", colorClass: "bg-cyan-100 border-cyan-300", text: "text-cyan-600", concepto: "Energía generada por fluidos (líquidos incompresibles o gases compresibles) confinados a alta presión.", ej: "Mangueras de una prensa de estampado a 3000 PSI, cilindros neumáticos.", daño: "Latigazo de mangueras, inyección de aceite a alta presión en el torrente sanguíneo." },
+                { id: 5, nombre: "Química", icon: "fa-flask", colorClass: "bg-purple-100 border-purple-300", text: "text-purple-600", concepto: "Energía liberada durante una reacción química, o el potencial tóxico intrínseco de una sustancia.", ej: "Tanque de almacenamiento de Amoníaco Anhidro (NH3), mezcla de ácidos y bases.", daño: "Quemaduras químicas, asfixia, explosiones de nubes de vapor (VCE)." },
+                { id: 6, nombre: "Térmica / Radiante", icon: "fa-fire", colorClass: "bg-red-100 border-red-300", text: "text-red-600", concepto: "Transferencia de calor extremo (conducción, convección, radiación) o frío extremo.", ej: "Hornos de fundición, tuberías de vapor a 200°C, nitrógeno líquido.", daño: "Quemaduras térmicas, estrés térmico severo, congelamiento, daño a la retina." }
+            ];
+
+            const containerEnergias = document.getElementById('accordion-energias');
+            let expandedEnergy = null;
+
+            function renderEnergias() {
+                containerEnergias.innerHTML = '';
+                energiasData.forEach(e => {
+                    const isExpanded = expandedEnergy === e.id;
+                    const el = document.createElement('div');
+                    el.className = `rounded-xl border-2 cursor-pointer transition-all duration-300 overflow-hidden ${isExpanded ? e.colorClass + ' shadow-md' : 'bg-white border-slate-200 hover:border-slate-300'}`;
+                    
+                    el.innerHTML = `
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-white rounded-full shadow-sm flex items-center justify-center w-10 h-10">
+                                    <i class="fa-solid ${e.icon} ${e.text} text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800">${e.nombre}</h4>
+                            </div>
+                            <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-slate-400"></i>
+                        </div>
+                        ${isExpanded ? `
+                        <div class="px-6 pb-6 pt-2 text-sm border-t border-white/40">
+                            <p class="mb-2"><strong>Concepto:</strong> ${e.concepto}</p>
+                            <p class="mb-2"><strong>Ejemplo:</strong> ${e.ej}</p>
+                            <p class="text-red-700 font-medium"><strong>Daño Esperado:</strong> ${e.daño}</p>
+                        </div>
+                        ` : ''}
+                    `;
+                    
+                    el.addEventListener('click', () => {
+                        expandedEnergy = expandedEnergy === e.id ? null : e.id;
+                        renderEnergias();
+                    });
+                    
+                    containerEnergias.appendChild(el);
+                });
+            }
+            renderEnergias();
+
+            /* --- 3. ICEBERG (Módulo 2) --- */
+            const btnIceberg = document.getElementById('btn-iceberg');
+            const btnIcebergClose = document.getElementById('btn-iceberg-close');
+            const icebergContent = document.getElementById('iceberg-content');
+            const icebergBtnContainer = document.getElementById('iceberg-btn-container');
+
+            btnIceberg.addEventListener('click', () => {
+                icebergBtnContainer.classList.add('hidden');
+                icebergContent.classList.remove('hidden');
+            });
+
+            btnIcebergClose.addEventListener('click', () => {
+                icebergContent.classList.add('hidden');
+                icebergBtnContainer.classList.remove('hidden');
+            });
+
+            /* --- 4. SIMULADOR LOPA --- */
+            const lopaSteps = [
+                { layer: "", title: "Estado Seguro", desc: "La energía (presión) está contenida. Todas las capas de protección están activas teóricamente.", icon: "fa-shield-halved", iconColor: "text-blue-500", color: "bg-blue-100 border-blue-500 text-blue-800", falla: null },
+                { layer: "Capa de Control", title: "1. Control Básico (BPCS)", desc: "Falla la válvula reguladora normal. La presión del vapor comienza a subir peligrosamente. El peligro ha escapado del control básico.", icon: "fa-gear", iconColor: "text-yellow-500", color: "bg-yellow-100 border-yellow-500 text-yellow-800", falla: "Falla Técnica Inicial" },
+                { layer: "Capa Administrativa", title: "2. Intervención Humana", desc: "Suena la alarma. El operador, sufriendo de fatiga por doblar turno, cree que es un 'falso positivo' y la silencia.", icon: "fa-user-xmark", iconColor: "text-orange-400", color: "bg-orange-100 border-orange-400 text-orange-800", falla: "FALLA ACTIVA (Gatillo)" },
+                { layer: "Capa Prevención", title: "3. Sistema Instrumentado", desc: "El Switch automático de corte (SIS) no actúa. Había sido puenteado (bypass) hace 3 meses sin un MOC.", icon: "fa-bolt", iconColor: "text-orange-600", color: "bg-orange-200 border-orange-600 text-orange-900", falla: "FALLA LATENTE (Gerencial)" },
+                { layer: "Capa Fail-Safe", title: "4. Protección Física", desc: "La válvula mecánica de alivio (PSV) no se abre para despresurizar porque está soldada por el óxido (Sin mantenimiento).", icon: "fa-octagon-xmark", iconColor: "text-red-500", color: "bg-red-100 border-red-500 text-red-800", falla: "FALLA LATENTE (Mantenimiento)" },
+                { layer: "Capa Mitigación", title: "5. Evento Top y Mitigación", desc: "Ruptura del domo (Evento Top). La onda expansiva destruye el área por falta de muros deflectores.", icon: "fa-fire", iconColor: "text-red-700", color: "bg-red-200 border-red-700 text-red-900 animate-pulse", falla: "COLAPSO TOTAL" }
+            ];
+
+            let simStep = 0;
+            const simLayersContainer = document.getElementById('sim-layers-container');
+            const simContentBox = document.getElementById('sim-content-box');
+            const simIcon = document.getElementById('sim-icon');
+            const simTitle = document.getElementById('sim-title');
+            const simDesc = document.getElementById('sim-desc');
+            const simFallaBox = document.getElementById('sim-falla-box');
+            const simFallaText = document.getElementById('sim-falla-text');
+            const simDots = document.getElementById('sim-dots');
+            const btnPrevSim = document.getElementById('sim-prev');
+            const btnNextSim = document.getElementById('sim-next');
+            const btnResetSim = document.getElementById('sim-reset');
+
+            function renderSimulador() {
+                const current = lopaSteps[simStep];
+
+                // 1. Renderizar Sidebar de Capas
+                simLayersContainer.innerHTML = '';
+                lopaSteps.slice(1).forEach((s, idx) => {
+                    const el = document.createElement('div');
+                    
+                    let classes = `h-14 rounded-xl flex items-center justify-center font-bold text-sm transition-all duration-500 border-2 `;
+                    if (simStep > idx) {
+                        classes += `opacity-40 grayscale border-slate-300 bg-slate-200 text-slate-500`;
+                    } else if (simStep === idx + 1) {
+                        classes += `${s.color} ring-4 ring-offset-2 ring-indigo-200 scale-105 z-10 shadow-md`;
+                    } else {
+                        classes += `bg-white border-slate-200 text-slate-500 shadow-md`;
+                    }
+                    
+                    el.className = classes;
+                    el.innerHTML = simStep > idx ? `<span class="line-through">Capa Vulnerada</span>` : s.layer;
+                    simLayersContainer.appendChild(el);
+                });
+
+                // 2. Actualizar Content Box
+                simContentBox.className = `p-8 rounded-2xl border-2 transition-all duration-500 shadow-lg min-h-[250px] flex flex-col justify-center ${current.color}`;
+                simIcon.className = `fa-solid ${current.icon} ${current.iconColor} text-3xl`;
+                simTitle.textContent = current.title;
+                simDesc.textContent = current.desc;
+                
+                if (current.falla) {
+                    simFallaBox.classList.remove('hidden');
+                    simFallaText.textContent = current.falla;
+                } else {
+                    simFallaBox.classList.add('hidden');
+                }
+
+                // 3. Actualizar Dots
+                simDots.innerHTML = '';
+                lopaSteps.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = `h-2 w-2 rounded-full transition-all ${i === simStep ? 'bg-indigo-600 w-6' : 'bg-slate-300'}`;
+                    simDots.appendChild(dot);
+                });
+
+                // 4. Actualizar Botones
+                btnPrevSim.disabled = simStep === 0;
+                btnNextSim.disabled = simStep === lopaSteps.length - 1;
+                btnNextSim.textContent = simStep === lopaSteps.length - 1 ? 'Fin del Escenario' : 'Avanzar Amenaza';
+            }
+
+            btnNextSim.addEventListener('click', () => { if (simStep < lopaSteps.length - 1) { simStep++; renderSimulador(); } });
+            btnPrevSim.addEventListener('click', () => { if (simStep > 0) { simStep--; renderSimulador(); } });
+            btnResetSim.addEventListener('click', () => { simStep = 0; renderSimulador(); });
+
+            renderSimulador(); // Init
+
+            /* --- 5. FLASHCARDS --- */
+            const flashcards = [
+                { front: "¿Qué es la Cindínica?", back: "La ciencia del peligro. Evalúa las fallas de la organización (Déficits y Disonancias) ANTES de evaluar a la máquina." },
+                { front: "¿Diferencia entre Déficit y Disonancia?", back: "Déficit: Ignorancia u omisión de normas técnicas. Disonancia: Conflicto de intereses operativos (Ej. Producción vs. Seguridad)." },
+                { front: "Fórmula del Nivel de Riesgo (NTP 330)", back: "NR = Nivel de Probabilidad (Deficiencia x Exposición) × Nivel de Consecuencias." },
+                { front: "¿Qué son los costos ocultos (Iceberg)?", back: "Lucro cesante, daño reputacional, multas, reemplazo de equipos. No los cubre el seguro y hunden financieramente a la empresa." },
+                { front: "¿Qué es el Filtro I.C.E.A.?", back: "Independencia, Confiabilidad, Especificidad y Auditabilidad. Los 4 pilares para que un control sea una Capa Independiente (IPL)." },
+                { front: "¿Qué es el Efecto Sandía?", back: "Celebrar indicadores reactivos (Lagging) en verde (Ej. 0 accidentes), mientras las barreras del sistema están podridas por dentro (Leading en rojo)." },
+                { front: "Falla Latente vs Falla Activa", back: "Activa (Gatillo): El trabajador oprime el botón equivocado. Latente (Origen): Decisiones gerenciales o recortes que crearon la vulnerabilidad meses antes." }
+            ];
+
+            let currentCard = 0;
+            let isFlipped = false;
+            
+            const cardContainer = document.getElementById('flashcard-container');
+            const cardInner = document.getElementById('flashcard-inner');
+            const fcFront = document.getElementById('fc-front');
+            const fcBack = document.getElementById('fc-back');
+            const fcCounter = document.getElementById('fc-counter');
+            const btnNextCard = document.getElementById('btn-next-card');
+
+            function renderCard() {
+                fcFront.textContent = flashcards[currentCard].front;
+                fcBack.textContent = flashcards[currentCard].back;
+                fcCounter.textContent = `${currentCard + 1} / ${flashcards.length}`;
+            }
+
+            cardContainer.addEventListener('click', () => {
+                isFlipped = !isFlipped;
+                if (isFlipped) {
+                    cardInner.classList.add('rotate-y-180');
+                } else {
+                    cardInner.classList.remove('rotate-y-180');
+                }
+            });
+
+            btnNextCard.addEventListener('click', (e) => {
+                e.stopPropagation(); // Evitar que el clic voltee la tarjeta
+                isFlipped = false;
+                cardInner.classList.remove('rotate-y-180');
+                
+                // Esperar a que termine la animación de vuelta antes de cambiar el texto
+                setTimeout(() => {
+                    currentCard = (currentCard + 1) % flashcards.length;
+                    renderCard();
+                }, 150); 
+            });
+
+            renderCard(); // Init
+        });
+    </script>
+</body>
+</html>
